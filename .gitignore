@@ -1,0 +1,11 @@
+# Downloaded data: about 2 GB as JSON, so it lives on disk and is listed with hashes in
+# data/MANIFEST.sha256, which is committed. Rebuild it with scripts/fetch_trains.py.
+data/raw/
+data/processed/
+!data/processed/coverage.csv
+fetch.log
+.venv/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
