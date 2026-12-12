@@ -1,11 +1,35 @@
-# Downloaded data: about 2 GB as JSON, so it lives on disk and is listed with hashes in
+# --- credentials: the one mistake that cannot be undone (from the standard's gitignore-starter) ---
+.env
+.env.*
+*.lic
+gamslice.txt
+gamslice*.txt
+*license.dat
+*licence.dat
+WLSKeyinfo*
+*.pem
+*.key
+*_key*
+*_secret*
+*credentials*
+*token*
+service-account*.json
+# These two patterns above would also hide files that must be committed (starter, 2026-12-12):
+# *token* hides tokenizer files, and .env.* hides .env.example.
+!*tokeniz*
+!.env.example
+
+# --- data: downloaded, about 400 MB gzipped, so it lives on disk and is listed with hashes in
 # data/MANIFEST.sha256, which is committed. Rebuild it with scripts/fetch_trains.py.
 data/raw/
 data/processed/
 !data/processed/coverage.csv
 fetch.log
+
+# --- python ---
 .venv/
 __pycache__/
-*.pyc
-.env
+*.py[cod]
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
