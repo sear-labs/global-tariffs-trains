@@ -27,3 +27,8 @@ markers = ["slow: solver or long runs; scripts/check-clean.sh skips them"]
 
 [tool.ruff]
 line-length = 120
+
+[tool.ruff.lint]
+# The standard's default rule set (code standard #51): real errors only. Named, so a ruff upgrade
+# that widens its defaults does not turn the check red.
+select = ["E4", "E7", "E9", "F"]
