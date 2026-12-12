@@ -23,6 +23,7 @@ py-modules = []
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["scripts"]
+markers = ["slow: solver or long runs; scripts/check-clean.sh skips them"]
 
 [tool.ruff]
 line-length = 120
