@@ -10,5 +10,5 @@ a change you are about to make may be something it already settles.
 ## Specific to this repo
 
 The data is downloaded, not committed: `data/raw/` and `data/processed/` are ignored, and
-`data/MANIFEST.sha256` (committed) lists every raw file with its hash. `scripts/fetch_trains.py`
+`data/MANIFEST.sha256` lists every raw file with its hash (committed once the download is complete). `scripts/fetch_trains.py`
 rebuilds the download and resumes where it stopped; `scripts/build_tables.py` rebuilds the tables.

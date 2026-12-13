@@ -20,9 +20,11 @@ service-account*.json
 !.env.example
 
 # --- data: downloaded, about 400 MB gzipped, so it lives on disk and is listed with hashes in
-# data/MANIFEST.sha256, which is committed. Rebuild it with scripts/fetch_trains.py.
+# data/MANIFEST.sha256, committed once scripts/build_tables.py has run on the finished download.
+# Rebuild the data with scripts/fetch_trains.py.
 data/raw/
-data/processed/
+# The contents, not the directory, so the negation below can take effect.
+data/processed/*
 !data/processed/coverage.csv
 fetch.log
 

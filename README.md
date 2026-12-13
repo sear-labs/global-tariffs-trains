@@ -36,7 +36,8 @@ is and is not.
 
 ## What lives where
 
-Code, data and analysis are here (the data on disk, listed in `data/MANIFEST.sha256`).
+Code, data and analysis are here: the data on disk, listed with hashes in `data/MANIFEST.sha256`,
+which is committed once the download is complete and `scripts/build_tables.py` has run.
 `DECISIONS.md` records design decisions; `CLAUDE_LOG.md` is the chats' work log. Notes, outlines,
 briefs, presentations and drafts live in the lab Drive.
 
