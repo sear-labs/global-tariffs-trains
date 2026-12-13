@@ -33,3 +33,18 @@ is and is not.
   US Section 301 or the 2025 emergency tariffs, are not in TRAINS.
 - **HS versions differ by year.** The same six digits can name different products under HS2017
   and HS2022; compare within one nomenclature or concord first.
+
+## What lives where
+
+Code, data and analysis are here: the data on disk, listed with hashes in `data/MANIFEST.sha256`,
+which is committed once the download is complete and `scripts/build_tables.py` has run.
+`DECISIONS.md` records design decisions; `CLAUDE_LOG.md` is the chats' work log. Notes, outlines,
+briefs, presentations and drafts live in the lab Drive.
+
+## Contributions
+
+- **Jones**: Conceptualization (lead), Methodology (lead), Software (lead; directed AI-written
+  code), Data curation (lead), Resources, Supervision.
+- AI tools: Claude (Claude Code; Claude Opus 5.5) — wrote and tested the download and parsing
+  code, ran the download, and wrote the documentation; directed and reviewed by Jones.
+

@@ -1,4 +1,4 @@
-# Project journal
+# Claude log
 
 ## 2026-12-12 - started
 

@@ -16,10 +16,9 @@
 
 name: CI
 
+# Manual only (code standard Part 1 rule 6, 2026-12-12): Actions does not run on private
+# repositories here. Before a pull request, run scripts/check-clean.sh and paste its last line.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 jobs:
