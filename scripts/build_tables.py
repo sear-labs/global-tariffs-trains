@@ -21,6 +21,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -29,6 +30,20 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "trains"
 OUT = ROOT / "data" / "processed"
 MANIFEST = ROOT / "data" / "MANIFEST.sha256"
+
+
+# WITS writes a missing rate as nothing at all ("observations":{"0":[,0,null,...]}), which is
+# not JSON. It happens where every tariff line under the HS6 code is a specific duty, so there is
+# no ad valorem average; 472 of the 1,471 preferential responses fetched 2026-12 have at least
+# one. Only the first slot was ever seen empty, but any empty slot in an observation reads as null.
+OBSERVATION = re.compile(r'("observations":\{"\d+":\[)([^\]]*)(\])')
+
+
+def loads(text: str) -> dict:
+    """Parse a WITS response, reading an empty observation value as null."""
+    return json.loads(OBSERVATION.sub(
+        lambda m: m.group(1) + ",".join(v or "null" for v in m.group(2).split(",")) + m.group(3),
+        text))
 
 
 def parse(doc: dict) -> list[dict]:
@@ -63,7 +78,7 @@ def read(datatype: str) -> pd.DataFrame:
     frames = []
     for path in sorted((RAW / datatype).glob("*.json.gz")):
         reporter, partner, year = path.name.removesuffix(".json.gz").split("_")
-        rows = parse(json.loads(gzip.decompress(path.read_bytes())))
+        rows = parse(loads(gzip.decompress(path.read_bytes()).decode("utf-8")))
         if rows:
             f = pd.DataFrame(rows)
             f.insert(0, "year", int(year))
