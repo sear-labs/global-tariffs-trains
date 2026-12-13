@@ -1,0 +1,28 @@
+[project]
+name = "global-tariffs-trains"
+version = "0.1.0"
+description = "Applied tariffs for every reporting country, from UNCTAD TRAINS via the WITS API (SEAR Lab)"
+requires-python = ">=3.11"
+# Ranges say what the code tolerates. What actually ran is requirements-lock.txt.
+dependencies = [
+    "requests>=2.31,<3",
+    "pandas>=2.2,<4",
+    "pyarrow>=15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.6,<1"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.ruff]
+line-length = 120
