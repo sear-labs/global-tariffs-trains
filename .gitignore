@@ -27,6 +27,7 @@ data/raw/
 data/processed/*
 !data/processed/coverage.csv
 fetch.log
+updates.log
 
 # --- python ---
 .venv/

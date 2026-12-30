@@ -19,6 +19,11 @@ Bank's WITS API: MFN rates for every HS6 product and every year TRAINS holds, an
     python scripts/fetch_trains.py status
     python scripts/build_tables.py          # parquet tables, coverage.csv, the manifest
 
+    python scripts/check_updates.py         # what TRAINS has added since; downloads only that
+
+The last one runs once a month on the lab machine (Windows Task Scheduler, "global-tariffs-trains
+monthly check") and writes to `updates.log`.
+
 The WITS API needs no key. Every answer is kept, gzipped, as received; a re-run makes only the
 calls that have no answer yet. See the docstrings at the top of each script for what each number
 is and is not.
@@ -30,7 +35,7 @@ is and is not.
   exemptions or special regimes.
 - **No specific (per-unit) duties in the average.** They are counted, not converted.
 - **No trade remedies:** anti-dumping, countervailing and safeguard duties, and measures such as
-  US Section 301 or the 2025 emergency tariffs, are not in TRAINS.
+  the US duties under sections 232 and 301, are not in TRAINS.
 - **HS versions differ by year.** The same six digits can name different products under HS2017
   and HS2022; compare within one nomenclature or concord first.
 
