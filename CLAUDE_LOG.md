@@ -34,3 +34,17 @@ reporters, 293 partner codes, 1990-2021). The consistency test, skipped until no
 found two things that are WITS's, not ours, so the test now allows them and says why: one product
 code that is not six digits (the Bahamas 2022, `981A00`, a national code), and 6,095 averages lying
 up to 6e-5 points outside their own min or max (single-precision storage: 3.699997 for 3.7).
+
+## 2026-12-30 - a monthly check for new TRAINS data
+
+Asked by Jones. `scripts/check_updates.py` re-fetches WITS's availability list and, because that list
+lags the data, also asks every reporter for the current year and the three before it. The download
+script keeps "no records" as a final answer, so on its own it would never have noticed 2024
+arriving. A timeout counts as "no answer", not "no data". It downloads only what is new and says so
+in `updates.log`; building the tables from it stays a deliberate step with a pull request.
+
+Run by Windows Task Scheduler, "global-tariffs-trains monthly check", on the 5th of each month on
+IE-132612, while Jones is signed in; a missed run starts at the next chance.
+
+By hand the same day, before the script existed: the list was identical to 2026-12-12's, and there
+was no 2024 data for the US, China, the EU, Japan, the UK or Australia.

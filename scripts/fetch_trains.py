@@ -61,7 +61,10 @@ def availability() -> list[dict]:
         r = requests.get(AVAIL_URL, timeout=TIMEOUT_S)
         r.raise_for_status()
         AVAIL.write_bytes(r.content)
-    text = AVAIL.read_text(encoding="utf-8-sig")
+    return parse_availability(AVAIL.read_text(encoding="utf-8-sig"))
+
+
+def parse_availability(text: str) -> list[dict]:
     pattern = (r'<wits:reporter countrycode="(\w+)" iso3Code="(\w*)" isgroup="(\w+)".*?<wits:name>(.*?)</wits:name>'
                r".*?<wits:year>(\d+)</wits:year>.*?<wits:partnerlist>(.*?)</wits:partnerlist>")
     return [{"reporter": c, "iso3": i, "is_group": g == "Yes", "name": n, "year": int(y),
